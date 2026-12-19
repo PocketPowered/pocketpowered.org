@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const publicDir = process.env.RESONANCE_PUBLIC || path.join(root, 'public/resonance');
+const publicDir = process.env.RESONANCE_PUBLIC || path.join(root, 'public/music');
 const sandbox = vm.createContext({});
 vm.runInContext(fs.readFileSync(path.join(publicDir, 'practice-core.js'), 'utf8'), sandbox);
 const C = sandbox.ResonanceCore;

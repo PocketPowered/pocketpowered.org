@@ -3,7 +3,7 @@
 export async function onRequest(context) {
   const response = await context.next();
   const pathname = new URL(context.request.url).pathname;
-  if (!["/resonance/practice", "/resonance/practice/", "/resonance/practice.html"].includes(pathname)) return response;
+  if (!["/music/practice", "/music/practice/", "/music/practice.html"].includes(pathname)) return response;
   const headers = new Headers(response.headers);
   headers.set("Cache-Control", "no-store");
   if (new URL(context.request.url).searchParams.get("fresh") === "1") {

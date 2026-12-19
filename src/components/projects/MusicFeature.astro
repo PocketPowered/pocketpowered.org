@@ -1,0 +1,76 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props { project: CollectionEntry<"projects">; }
+const { data } = Astro.props.project;
+---
+
+<article class="music-feature" aria-labelledby="music-title">
+  <div class="music-feature__copy">
+    <p class="music-feature__meta">Sing along in your browser</p>
+    <h3 id="music-title">{data.name}</h3>
+    <p class="music-feature__lede">Pick a record.<br />Make it yours.</p>
+    <p class="music-feature__description">{data.summary}</p>
+    <a class="button" href={data.href}>Open {data.name} <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <figure class="music-feature__visual">
+    <div class="music-feature__record" aria-hidden="true">
+      <img class="music-feature__vinyl" src="/music/vinyl.png" alt="" width="320" height="320" loading="lazy" />
+      <img class="music-feature__label" src="/music/chmunk-vintage-label.png" alt="" width="100" height="100" loading="lazy" />
+    </div>
+    <figcaption><strong>Biscuit Business</strong><span>Chmunk</span></figcaption>
+    <svg class="music-feature__wave" viewBox="0 0 440 60" fill="none" aria-hidden="true">
+      <g class="music-feature__flow">
+        <g>
+      <path d="M0 30C50 30 60 31 82 29S109 10 126 12S151 45 170 42S197 13 214 18S240 42 261 36S285 22 311 28S365 30 440 30" />
+      <path d="M0 31C50 31 62 32 84 30S111 14 127 16S153 42 171 39S199 17 216 22S241 38 262 33S287 24 312 29S365 31 440 31" />
+      <path class="music-feature__voice" d="M0 33C50 33 68 34 89 31S111 18 129 20S153 44 173 41S199 21 220 24S252 43 275 35S312 31 340 33S400 33 440 33" />
+        </g>
+        <g transform="translate(440 0)">
+      <path d="M0 30C50 30 60 31 82 29S109 10 126 12S151 45 170 42S197 13 214 18S240 42 261 36S285 22 311 28S365 30 440 30" />
+      <path d="M0 31C50 31 62 32 84 30S111 14 127 16S153 42 171 39S199 17 216 22S241 38 262 33S287 24 312 29S365 31 440 31" />
+      <path class="music-feature__voice" d="M0 33C50 33 68 34 89 31S111 18 129 20S153 44 173 41S199 21 220 24S252 43 275 35S312 31 340 33S400 33 440 33" />
+        </g>
+      </g>
+    </svg>
+  </figure>
+</article>
+
+<style>
+  .music-feature {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    overflow: hidden;
+    border: 3px solid var(--ink);
+    border-radius: 28px;
+    background: #fff;
+    color: #242424;
+    box-shadow: var(--shadow);
+  }
+  .music-feature__copy { align-self: center; padding: clamp(28px, 5vw, 64px); }
+  .music-feature__meta { margin: 0 0 22px; color: #52767b; font-size: .875rem; font-weight: 700; letter-spacing: .06em; }
+  h3 { margin: 0 0 24px; font-size: clamp(2.8rem, 6vw, 4.8rem); line-height: 1; letter-spacing: -.065em; font-weight: 600; }
+  .music-feature__lede { margin: 0 0 18px; font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.2; letter-spacing: -.035em; }
+  .music-feature__description { max-width: 30rem; margin: 0; color: #666; font-size: 1.1rem; line-height: 1.65; }
+  .button { margin-top: 30px; border-color: #242424; border-radius: 999px; background: #242424; color: #fff; font-weight: 600; }
+  .music-feature__visual { display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 0; margin: 0; padding: 42px 24px 26px; }
+  .music-feature__record { position: relative; width: min(100%, 320px); aspect-ratio: 1; animation: music-turn 18s linear infinite; }
+  .music-feature__vinyl { width: 100%; height: 100%; border-radius: 50%; filter: drop-shadow(0 9px 12px #00000014); }
+  .music-feature__label { position: absolute; left: 34.5%; top: 34.5%; width: 31%; height: 31%; object-fit: cover; border-radius: 50%; }
+  figcaption { display: grid; gap: 3px; margin-top: 23px; text-align: center; font-size: .9375rem; }
+  figcaption strong { font-weight: 600; }
+  figcaption span { color: #777; font-size: .875rem; }
+  .music-feature__wave { width: 100%; max-width: 440px; height: auto; margin-top: 24px; stroke: #529eac; stroke-width: 1.3; stroke-linecap: round; opacity: .65; }
+  .music-feature__voice { stroke: #c76082; }
+  .music-feature__wave { overflow: hidden; }
+  .music-feature__flow { animation: music-flow 12s linear infinite; }
+  @keyframes music-flow { to { transform: translateX(-440px); } }
+  @keyframes music-turn { to { transform: rotate(360deg); } }
+  @media (max-width: 700px) {
+    .music-feature { grid-template-columns: 1fr; }
+    .music-feature__visual { padding: 4px 28px 28px; }
+    .music-feature__record { width: min(100%, 264px); }
+  }
+  @media (prefers-reduced-motion: reduce) { .music-feature__record, .music-feature__flow { animation: none; } }
+</style>

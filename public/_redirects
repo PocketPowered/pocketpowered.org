@@ -1,5 +1,6 @@
 /apps/sidequests /sidequests/ 301
-/resonance /resonance/ 301
+/music /music/ 301
+/resonance /music/ 301
 /apps/sidequests/ /sidequests/ 301
 /sidequests/go/android-group https://groups.google.com/g/sidequests-nyc-early-access 302
 /sidequests/go/android https://play.google.com/apps/testing/com.sidequests.nyc 302
@@ -10,3 +11,4 @@
 /hexicon/go/android-store https://play.google.com/store/apps/details?id=org.pocketpowered.hexicon 302
 /hexicon/go/android-paid-internal https://play.google.com/apps/internaltest/4699946318622281880 302
 /hexicon/go/android-internal https://play.google.com/apps/internaltest/4700711422644234345 302
+/resonance/* /music/:splat 301

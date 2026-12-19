@@ -448,7 +448,7 @@
       const pitches = data.pitch.filter(p => p[1] !== null && p[2] >= .5).map(p => p[1]).sort((a, b) => a - b);
       yLow = Math.floor(pitches[Math.floor(pitches.length * .02)] || 45) - 4;
       yHigh = Math.max(yLow + 16, Math.ceil(pitches[Math.floor(pitches.length * .98)] || 78) + 4);
-      document.title = `${selected.title} — Sing with Resonance`;
+      document.title = `${selected.title} — Sing along · Music`;
       const url = new URL(location.href); url.searchParams.set("song", selected.key); history.replaceState(null, "", url);
       status(""); updateLyrics(0);
     } catch (error) { status(error.message, true); }

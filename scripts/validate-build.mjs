@@ -5,6 +5,9 @@ const outputDirectory = path.resolve("dist");
 const requiredFiles = [
   "index.html",
   "hexicon/index.html",
+  "music/index.html",
+  "music/practice.html",
+  "music/analysis.html",
   "sidequests/index.html",
   "sidequests/privacy/index.html",
   "sidequests/invite/index.html",

@@ -8,7 +8,7 @@ export async function onRequest(context) {
     "X-Content-Type-Options": "nosniff"
   };
   if (context.request.cf?.country !== "US") {
-    return new Response("This Resonance rendition is available for listening in the United States only.", {
+    return new Response("This rendition is available for listening in the United States only.", {
       status: 451,
       headers: { ...headers, "Content-Type": "text/plain; charset=utf-8" }
     });

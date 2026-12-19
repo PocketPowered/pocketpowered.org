@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const publicDir=process.env.RESONANCE_PUBLIC || path.join(root,'public/resonance');
+const publicDir=process.env.RESONANCE_PUBLIC || path.join(root,'public/music');
 const flush=()=>new Promise(resolve=>setImmediate(resolve));
 
 function harness({denyMic=false,deferAudio=false,reducedMotion=false,width=950,fixture=null}={}){

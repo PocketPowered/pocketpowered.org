@@ -1,12 +1,12 @@
-# Resonance classic recordings
+# Music classic recordings
 
 Six new AI studio renditions are U.S.-only practice previews. Their audio, lyric
 text and display JSON live in private Workers KV, not this public repository.
-See `public/resonance/classics-manifest.json` for 42 asset hashes and sizes.
+See `public/music/classics-manifest.json` for 42 asset hashes and sizes.
 `wrangler.toml` preserves the existing Pages name and compatibility date and binds
 the private `RESONANCE_CLASSICS` namespace for production and preview deployments.
 
-All `/resonance/classics/*` requests run through country middleware, then the asset
+All `/music/classics/*` requests run through country middleware, then the asset
 handler. Unknown and non-U.S. countries fail closed. Client country headers do not
 override Cloudflare's country. Responses are never cached by browsers/shared CDNs.
 Keep the route in `_routes.json`; never copy restricted assets into `public/`.

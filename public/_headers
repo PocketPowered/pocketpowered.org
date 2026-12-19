@@ -9,15 +9,15 @@
 /sidequests/assets/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
-/resonance/*.css
+/music/*.css
   Cache-Control: no-store
   CDN-Cache-Control: no-store
 
-/resonance/*.js
+/music/*.js
   Cache-Control: no-store
   CDN-Cache-Control: no-store
 
-/resonance/*.mjs
+/music/*.mjs
   Cache-Control: no-store
   CDN-Cache-Control: no-store
 
