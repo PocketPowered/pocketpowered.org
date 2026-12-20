@@ -18,9 +18,18 @@ const html = () => new Response(page, { headers: {
   "Content-Type": "text/html; charset=utf-8", "Set-Cookie": "session=x", "Link": "<https://other.example>",
 } });
 
-test("both landing URLs load New York, without passing cookies, auth, query or forwarded headers", async (t) => {
+test("the landing page is the city directory and New York has its own stable address", async (t) => {
   const fetch = t.mock.method(globalThis, "fetch", async () => html());
-  for (const path of [prefix, prefix + "/"]) {
+  for (const page of [prefix, prefix + "/", prefix + "/cities/"]) {
+    const response = await run(page);
+    assert.equal(response.status, 200);
+    assert.equal(fetch.mock.calls.at(-1).arguments[0].href, reader + "/");
+  }
+});
+
+test("New York loads without passing cookies, auth, query or forwarded headers", async (t) => {
+  const fetch = t.mock.method(globalThis, "fetch", async () => html());
+  for (const path of [prefix + "/new-york", prefix + "/new-york/"]) {
     const response = await run(path + "?preview=1", {
       headers: { authorization: "Bearer secret", cookie: "private=1", "x-forwarded-host": "other.example" },
     });
@@ -38,7 +47,7 @@ test("both landing URLs load New York, without passing cookies, auth, query or f
       `property="og:url" content="${site}${prefix}/new-york/2026-12-18/"`,
       `property="og:image" content="${site}${prefix}/reader/new-york.jpg"`,
       `href="${prefix}/reader/reader.css"`, `src="${prefix}/reader/sun.svg"`,
-      `href="${prefix}/cities/"`, `href="${prefix}/london/"`,
+      `href="${prefix}"`, `href="${prefix}/london/"`,
       `href="${prefix}/new-york/2026-12-18/story-one/"`, `href="${prefix}/new-york/2026-12-17/#index"`,
       'href="#story-one"', 'href="https://source.example/news?a=1&amp;b=2"',
     ]) assert.ok(output.includes(expected), expected);

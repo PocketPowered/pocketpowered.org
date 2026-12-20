@@ -5,7 +5,7 @@ const PAGE = /^\/(new-york|london|bay-area)(?:\/\d{4}-\d\d-\d\d(?:\/[a-z0-9]+(?:
 const ASSET = /^\/reader\/(?:reader\.css|sun\.svg|(?:new-york|london|bay-area)\.jpg|(?:BarlowCondensed-ExtraBold|Barlow-Medium|Barlow-Bold|IBMPlexMono-Medium)\.ttf|(?:barlow|barlowcondensed|ibmplexmono)-OFL\.txt)$/;
 
 function readerPath(path) {
-  if (path === PREFIX || path === PREFIX + "/") return "/new-york/";
+  if (path === PREFIX || path === PREFIX + "/") return "/";
   if (!path.startsWith(PREFIX + "/")) return null;
   const route = path.slice(PREFIX.length);
   if (route === "/cities" || route === "/cities/") return "/";
@@ -18,7 +18,7 @@ function localLink(value, base) {
   if (!value || value.startsWith("#")) return value;
   const link = new URL(value, base);
   if (link.origin !== READER) return value;
-  const path = link.pathname === "/" ? "/cities/" : link.pathname;
+  const path = link.pathname === "/" ? "" : link.pathname;
   return (value.startsWith(READER) ? SITE : "") + PREFIX + path + link.search + link.hash;
 }
 
