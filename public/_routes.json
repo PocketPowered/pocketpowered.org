@@ -1,5 +1,5 @@
 {
   "version": 1,
-  "include": ["/tfc-amenities", "/tfc-amenities/*", "/music/practice", "/music/practice/", "/music/practice.html", "/music/classics/*"],
+  "include": ["/tfc-amenities", "/tfc-amenities/*", "/music/practice", "/music/practice/", "/music/practice.html", "/music/classics/*", "/before-the-rush", "/before-the-rush/*"],
   "exclude": []
 }
