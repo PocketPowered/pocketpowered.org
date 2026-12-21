@@ -1183,6 +1183,70 @@ body:has(#hud.pier) canvas,body:has(#hud.curb) canvas{cursor:auto}
  #home #stands button,#home #stands #fury{font-size:10px;padding-inline:4px;gap:2px}
 }
 
+/* A single live cue. The street stays visible between the cue and the controls. */
+#lessonGo{
+ position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);display:grid;
+ justify-items:center;gap:5px;text-transform:uppercase;
+ font:italic 950 clamp(11px,1.2vw,14px) system-ui;white-space:nowrap;
+ animation:lesson-in .22s .6s both
+}
+#lessonGo svg{width:30px;fill:none;stroke:#d0ff52;stroke-width:4;filter:drop-shadow(0 2px 1px #101831)}
+#lessonGo span{padding:6px 12px;color:#fff;background:#101831e8;border-radius:8px}
+#lesson{
+ --lime:#d0ff52;position:absolute;top:clamp(100px,22%,315px);left:50%;
+ transform:translate(-50%,-50%);display:grid;justify-items:center;z-index:6;
+ animation:lesson-in .18s ease-out;
+}
+#lessonAction{
+ position:relative;display:flex;align-items:center;gap:14px;min-height:0;
+ padding:12px 20px 14px 13px;white-space:nowrap;text-align:left;
+ border:2px solid #d0ff52;border-radius:14px;background:#101831f7;
+ box-shadow:0 4px #090c21,0 10px 30px #080b2840;transform:skew(-5deg);
+}
+#lessonAction strong{display:block;padding-right:42px;font:italic 1000 clamp(23px,3.5vw,33px)/1 system-ui;color:var(--lime);letter-spacing:-.05em}
+#lessonAction small{display:block;margin-top:4px;font:700 clamp(12px,1.35vw,15px)/1.2 system-ui;color:white;letter-spacing:0;text-transform:none}
+#lessonKey{
+ display:inline-grid;place-items:center;padding:0 10px;min-width:42px;height:41px;margin-bottom:4px;
+ font:1000 19px/1 system-ui;color:#12192e;background:#fffbea;border-radius:7px;box-shadow:0 4px #a9aabb
+}
+#lessonSteps{display:flex;align-items:center;gap:4px;position:absolute;top:14px;right:12px}
+#lessonSteps i{width:14px;height:5px;border-radius:2px;background:#646d83}
+#lesson[data-move=parry] i:first-child,#lesson[data-move=hop] i{background:var(--lime)}
+#lessonSkip{
+ position:absolute;top:calc(100% + 10px);min-height:30px;white-space:nowrap;padding:4px 11px;
+ gap:7px;color:white;background:#101831dc;border:1px solid #ffffff66;border-radius:18px;
+ font:800 11px/1.2 system-ui;text-transform:uppercase;
+}
+#lessonSkip kbd{padding:2px 4px;border:1px solid #fff9;border-radius:3px;font:800 11px/1 monospace}
+#lessonMark{position:absolute;transform:translate(-50%,-100%);width:clamp(28px,4vw,42px);overflow:visible;pointer-events:none}
+#lessonMark path{stroke:#121831;stroke-width:14;stroke-linejoin:round;fill:none}
+#lessonMark path+path{stroke:#d0ff52;stroke-width:7}
+#hud[data-coach] :is(#legend,#warn,#cooldowns),#hud[data-coach] #mobile button:not(#parry,#hop){visibility:hidden}
+#hud[data-coach] #mobile :is(#hop,#parry,#pad){opacity:.3}
+#hud[data-coach=parry] #mobile #parry,#hud[data-coach=hop] #mobile #hop{
+ opacity:1;scale:1.08;color:#101831;background:#d0ff52;border:2px solid white;outline:3px solid #121635;
+ box-shadow:0 0 0 8px #d0ff52;animation:lesson-pulse .96s ease-out infinite
+}
+@keyframes lesson-in{from{opacity:0;translate:0 -7px}}
+@keyframes lesson-pulse{from{box-shadow:0 0 0 4px #d0ff52}to{box-shadow:0 0 0 16px #d0ff5200}}
+@media(pointer:coarse){
+ #lessonSkip kbd{display:none}
+ #lessonSkip{min-height:36px;padding-inline:17px}
+ #lessonKey{font:italic 1000 15px system-ui}
+}
+@media(max-height:510px){
+ #lesson{top:clamp(72px,24%,96px)}
+ #lessonAction{padding:6px 15px 8px 8px;gap:10px;border-radius:10px}
+ #lessonAction strong{font-size:20px}
+ #lessonAction small{font-size:12px;margin-top:2px}
+ #lessonKey{font-size:14px;min-width:34px;height:31px}
+ #lessonSkip{top:-4px;left:calc(100% + 9px);min-height:41px;white-space:normal;border-radius:12px;padding-inline:11px}
+ #lessonSteps{top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ #hud[data-coach] #mobile :is(#parry,#hop),#lesson,#lessonGo{animation:none!important}
+}
+
 </style></head>
 <body>
 <canvas></canvas><div id="curtain"></div>
@@ -1349,6 +1413,16 @@ body:has(#hud.pier) canvas,body:has(#hud.curb) canvas{cursor:auto}
 <div class="stats"><div class="stat" id="score">Score <b id="points">0</b></div><div class="stat" id="timer">0:00.00</div><div class="stat">Chain <b id="combo">0</b></div><div class="stat" id="stageCount">Cleared <b id="cleared">0</b></div><div class="stat" id="distance"></div><div class="stat" id="pops" hidden></div></div><div id="blaster" hidden></div>
 <div id="gains"><div id="distanceAward" hidden></div><div id="awards"></div></div>
 <div id="message"><div id="call"></div><div id="sub"></div></div>
+<div id="lessonGo" hidden><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M4 21 16 13 28 21 M4 12 16 4 28 12"/></svg><span></span></div>
+<div id="lesson" hidden>
+ <button id="lessonAction" type="button" aria-live="polite">
+  <kbd id="lessonKey"></kbd>
+  <span><strong id="lessonVerb"></strong><small id="lessonGoal"></small></span>
+  <span id="lessonSteps" aria-hidden="true"><i></i><i></i></span>
+ </button>
+ <button id="lessonSkip" type="button">Skip tutorial <kbd>K</kbd></button>
+</div>
+<svg id="lessonMark" hidden viewBox="0 0 48 32" aria-hidden="true"><path d="M6 7 24 21 42 7"/><path d="M6 7 24 21 42 7"/></svg>
 <div id="warn" hidden><span id="dangerArrow"></span><div id="timing"><b id="dangerKey"></b></div><span id="dangerText"></span></div>
 <div id="bossRim" hidden></div>
 <div id="bossCard" hidden>
