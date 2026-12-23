@@ -1,5 +1,6 @@
 ---
 import { getCollection } from "astro:content";
+import AramDraftFeature from "../components/projects/AramDraftFeature.astro";
 import AvalonNarratorFeature from "../components/projects/AvalonNarratorFeature.astro";
 import HexiconFeature from "../components/projects/HexiconFeature.astro";
 import MusicFeature from "../components/projects/MusicFeature.astro";
@@ -15,6 +16,7 @@ const hexicon = projects.find((project) => project.id === "hexicon");
 const music = projects.find((project) => project.id === "music");
 const sidequests = projects.find((project) => project.id === "sidequests");
 const avalonNarrator = projects.find((project) => project.id === "avalon-narrator");
+const aramDraft = projects.find((project) => project.id === "aramdraft");
 ---
 
 <BaseLayout
@@ -46,6 +48,7 @@ const avalonNarrator = projects.find((project) => project.id === "avalon-narrato
         {hexicon && <HexiconFeature project={hexicon} />}
         {sidequests && <SidequestsFeature project={sidequests} />}
         {avalonNarrator && <AvalonNarratorFeature project={avalonNarrator} />}
+        {aramDraft && <AramDraftFeature project={aramDraft} />}
       </div>
     </section>
 

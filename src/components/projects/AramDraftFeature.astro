@@ -1,0 +1,127 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { data } = Astro.props.project;
+// Champion select and its artwork are served by the separate /aramdraft Worker.
+const draft = data.liveUrl ?? data.href;
+const champions = ["Braum", "Ahri", "Jinx"];
+---
+
+<article class="aram-feature">
+  <div class="deck" aria-hidden="true">
+    {champions.map((name) => (
+      <div class="champion">
+        <img src={draft + "/art/16.24.1/card-" + name + "_0.jpg"} width="308" height="560" loading="lazy" alt="" />
+        <span>{name}</span>
+      </div>
+    ))}
+  </div>
+  <div class="copy">
+    <div class="meta">
+      <span>{data.statusLabel}</span>
+      {data.platforms.join(" · ")}
+    </div>
+    <h3>{data.name}</h3>
+    <p>{data.summary}</p>
+    <a class="button button--yellow" href={draft}>Open ARAM Draft <span aria-hidden="true">→</span></a>
+  </div>
+</article>
+
+<style>
+  .aram-feature {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    overflow: hidden;
+    border: 3px solid var(--ink);
+    border-radius: 28px;
+    background: #081d32;
+    color: var(--paper);
+    box-shadow: var(--shadow);
+  }
+  .deck {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(#05193222, #061428a8), url("https://pocketpowered.org/aramdraft/bridge.webp") center / cover;
+    min-height: 390px;
+  }
+  .deck::before, .champion {
+    grid-area: 1 / 1;
+  }
+  .deck::before {
+    content: "";
+    width: 90%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 2px solid #e3bf788f;
+    outline: 1px solid #e3bf7880;
+    outline-offset: 6px;
+  }
+  .champion {
+    position: relative;
+    width: min(31%, 154px);
+    aspect-ratio: 0.59;
+    border: 2px solid #c5a974;
+    border-radius: 9px;
+    overflow: hidden;
+    background: #071628;
+    box-shadow: 0 8px 26px #010817c9;
+    transform: translate(-83%, 9%) rotate(-12deg);
+  }
+  .champion:nth-child(2) {
+    z-index: 1;
+    transform: translateY(-4%) scale(1.08);
+    border-color: #ffdb8b;
+    box-shadow: 0 0 18px #66c5f660, 0 8px 26px #020912c9;
+  }
+  .champion:last-child { transform: translate(83%, 9%) rotate(12deg); }
+  .champion img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+  .champion span {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 28% 0 10%;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #f8e2af;
+    font: bold clamp(0.8rem, 1.35vw, 1.1rem) Georgia, serif;
+    background: linear-gradient(transparent, #020d21ed 65%);
+  }
+  .champion:first-child span { padding-right: 24%; }
+  .champion:last-child span { padding-left: 24%; }
+  .copy { padding: clamp(34px, 5vw, 68px); align-self: center; }
+  .meta {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .meta span {
+    padding: 7px 12px;
+    background: #83e7ed;
+    border-radius: 999px;
+    border: 2px solid var(--paper);
+    color: var(--ink-deep);
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+  }
+  h3 { margin: 20px 0; font-size: clamp(2.35rem, 5vw, 4.5rem); line-height: 0.95; letter-spacing: -0.06em; text-wrap: balance; }
+  p { margin: 0 0 28px; color: #d9e5ed; font-size: 1.14rem; }
+  @media (max-width: 900px) {
+    .aram-feature { grid-template-columns: 1fr; }
+    .deck { min-height: clamp(245px, 75vw, 390px); }
+    .deck::before { width: min(90%, 430px); }
+    .copy { padding: 32px; }
+  }
+  @media (max-width: 440px) {
+    .button { width: 100%; }
+  }
+</style>
