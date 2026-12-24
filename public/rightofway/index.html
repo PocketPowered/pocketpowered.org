@@ -386,7 +386,6 @@ body:has(#panel:not([hidden])) canvas{cursor:auto}
 #standBar{position:absolute;top:12px;left:50%;transform:translateX(-50%) skew(-6deg);width:min(245px,36vw);background:#18132fed;box-shadow:0 3px #0c102485;border-radius:9px;padding:6px 12px 9px;font:italic 1000 14px system-ui;letter-spacing:-.03em;color:#fff8df}
 #standBar b{float:right;color:#ffdf60}
 #standBar i{display:block;position:relative;background:#4a2c52;height:6px;border-radius:2px;overflow:hidden;margin-top:5px}
-#standBar i:after{content:'';position:absolute;left:33.333%;top:0;bottom:0;width:33.333%;border-inline:2px solid #221632}
 #standFill{display:block;height:100%;background:linear-gradient(90deg,#ff385a,#ff8755);transform-origin:left;transition:transform .12s}
 #hud.riot #pops,#hud.riot .bind[data-action=aim],#hud.intro > :not(header,#message,#panel,#standBar){display:none}
 @media(max-width:1050px){#standBar{top:50px;font-size:12px;width:min(215px,52vw)}#hud.riot #message{top:102px}}
@@ -689,6 +688,72 @@ body:has(#hud.exiting) #medalNotice{left:3%;top:max(12px,env(safe-area-inset-top
 #finalClears{margin-bottom:11px}
 @media(max-height:460px){#result{padding:15px 15px 10px}#result dl{margin-bottom:7px}#cashResult{padding:4px 10px;margin:3px 0 6px}#result .details{padding-top:4px}#finalClears{margin-bottom:5px}#finalStyle{margin:1px 0 3px}#lossHome{margin-top:4px;min-height:28px}}
 @media(max-height:340px){#result{padding:12px 12px 6px}#result dd{font-size:21px}#loss #lossTitle{font-size:29px}#result button{min-height:30px;padding:5px}}
+/* Score entry and the arcade board */
+.knockout #loss{align-content:safe center;overflow:auto;overscroll-behavior:contain;padding:10px 0}
+#loss,#loss *,#topScores,#topScores *{touch-action:pan-y}
+#loss button:focus-visible,#topScores button:focus-visible{outline:3px solid #86faff;outline-offset:2px}
+#result .resultActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+#result .resultActions button,#pauseScores{margin:0;min-height:40px}
+#pauseScores{margin:10px auto 0;width:100%}
+#pauseScores svg,#resultScores svg{width:18px;height:18px;color:#ffd15e}
+#initialsEntry{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:7px;margin:0 0 12px;padding:9px;background:linear-gradient(110deg,#133f50,#152643);border:1px solid #5be4f175;border-radius:11px}
+#initialsEntry label{text-transform:uppercase;text-align:left;font:italic 1000 12px/1.2 system-ui;white-space:nowrap;letter-spacing:-.025em;color:#9bfaff;cursor:text}
+#initialsHint{display:block;font:650 11px/1.4 system-ui;letter-spacing:0;text-transform:none;color:#ddecff}
+.letters{--step:34px;display:grid;position:relative;justify-self:start;grid-template-columns:repeat(3,var(--step));overflow:clip;border-radius:7px}
+.letters i{margin-inline:2px;height:42px;box-shadow:inset 0 -3px #6686a3;border-radius:5px;background:#081426}
+.letters:focus-within i{box-shadow:inset 0 -3px #62f6f6}
+.letters:focus-within{outline:2px solid #68f6ff;outline-offset:1px}
+#initials{position:absolute;inset:0 auto 0 0;color:#fff9df;caret-color:#d0ff52;font:1000 24px/1 monospace;letter-spacing:calc(var(--step) - 1ch);text-transform:uppercase;text-align:left;width:calc(100% + var(--step));padding:0 0 2px calc((var(--step) - 1ch)/2);background:none;border:0;outline:none;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#initials::placeholder{color:#9abcda;opacity:.72}
+#initialsEntry button{min-height:42px;padding:0 10px;border-radius:7px}
+#postScore{background:#72f4ff;color:#102038;box-shadow:inset 0 -3px #16a6c2}
+#postScore:disabled{background:#35516e;box-shadow:none;color:#bcd5ed;cursor:default}
+#initialsEntry #skipScore{background:none;border:0;padding-inline:3px}
+#scoreNote,#topMine{font:bold 14px ui-monospace,monospace;color:#7ffaff;padding:10px 0;text-align:center;text-transform:uppercase}
+#scoreNote{margin-bottom:10px;background:#68eeff10;border-radius:9px}
+#topScores{margin:auto;max-height:94vh;max-height:94dvh;width:min(420px,94vw);max-width:none;overscroll-behavior:contain;border:1px solid #abc9ff61;border-radius:19px;color:#fff9e9;padding:0 clamp(12px,4vw,22px) 14px;background:#101a31;box-shadow:0 15px 60px #020b26a3}
+#topScores::backdrop{background:#060c20aa;backdrop-filter:blur(5px)}
+.scoresHeader{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#101a31;padding:16px 0 10px}
+.scoresHeader small{color:#81f7ff;letter-spacing:.12em}
+.scoresHeader h2{font:italic 1000 40px/1 system-ui;text-transform:uppercase;color:#d0ff52;letter-spacing:-.065em}
+#topScores table{width:100%;text-align:right;border-spacing:0 3px;font:800 16px/1.2 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#topScores th{font:800 11px/1.6 ui-monospace,monospace;color:#b8cbe5;text-transform:uppercase;letter-spacing:.06em}
+#topScores :is(th,td){padding:7px 9px}
+#topScores tr :is(:first-child,:nth-child(2)){text-align:left}
+#topRows td{background:#1b2842}
+#topRows td:first-child{border-radius:7px 0 0 7px;color:#a3bfde;font-size:.85em}
+#topRows td:nth-child(2){font:italic 1000 18px/1 system-ui;letter-spacing:.08em}
+#topRows td:nth-child(3){font-size:.85em;color:#bed2ee}
+#topRows td:last-child{border-radius:0 7px 7px 0;color:#dcff79}
+#topRows tr:first-child td{background:#413329;color:#ffda74}
+#topRows tr[aria-current] td{background:#caff58;color:#0d1c31}
+#topEmpty{text-align:center;color:#d3e6fd;line-height:1.5;padding:14px}
+@media(max-width:395px),(min-width:530px) and (max-height:510px){
+ #initialsEntry{grid-template-columns:1fr auto auto;gap:6px}
+ .letters{--step:39px}
+ #initialsEntry label{display:flex;justify-content:space-between;grid-column:1/-1}
+ #initialsEntry button{padding-inline:11px}
+ #topScores :is(th,td){padding-inline:5px}
+}
+@media(min-width:530px) and (max-height:510px){
+ #result{width:min(700px,95vw);display:grid;grid-template-columns:1.2fr 1fr;column-gap:20px;align-items:center;padding:23px 16px 13px}
+ #result .recap{grid-row:1/5;align-self:center}
+ #result dl{margin-bottom:5px}
+ #result .details dt{font-size:10px;letter-spacing:.04em}
+ #result .details dd{font-size:16px}
+ #result #initialsEntry{margin-bottom:8px}
+ #result .resultActions button,#pauseScores{min-height:34px}
+ #loss #lossTitle{font-size:36px}
+ #topScores .scoresHeader{padding:8px 0}
+ .scoresHeader h2{font-size:28px}
+ #topScores :is(th,td){padding:4px 8px}
+}
+@media(min-width:530px) and (max-width:610px) and (max-height:510px){
+ #result{grid-template-columns:1.08fr 1fr;column-gap:10px;padding-inline:10px}
+ .letters{--step:34px}
+ #cashResult{font-size:12px;padding-inline:6px}
+ #cashBalance{font-size:12px}
+}
 /* Guardian reveal and duel */
 #hud.bossIntro>:not(#boss,#bossRim,#bossCard,#panel){display:none!important}
 #hud.bossDuel #pops{display:none}
@@ -759,6 +824,7 @@ body:has(#hud.exiting) #medalNotice{left:3%;top:max(12px,env(safe-area-inset-top
 #arcKeys button.pressed{background:var(--arc);color:#0d1431;transform:translateY(2px);box-shadow:none}
 #arcCall{bottom:max(18%,78px);color:var(--arc);font:italic 950 clamp(14px,1.55vw,24px)/1.1 system-ui;max-width:90vw;width:max-content;box-shadow:0 2px #08091888}
 #arcCall:empty{display:none}
+#arcade[data-game=court] #arcInfo{white-space:pre-line;line-height:1.45}
 @media(min-aspect-ratio:1/1){
  #arcCall{left:3%;transform:none;bottom:23%;max-width:29vw;text-align:left;font-size:clamp(13px,1.36vw,20px)}
 }
@@ -1441,21 +1507,49 @@ body:has(#hud.pier) canvas,body:has(#hud.curb) canvas{cursor:auto}
 <div id="reticle" hidden><i></i><b></b><svg viewBox="0 0 52 52" aria-hidden="true"><circle id="focusArc" cx="26" cy="26" r="24" pathLength="100" stroke-dasharray="100"/></svg></div>
 <div id="cooldowns" aria-hidden="true"><div id="secondaryDials"></div></div>
 <div id="mobile"><div id="pad"><div id="stick"></div></div><button id="launch" hidden>Lift</button><button id="fire" hidden>Fire</button><button id="parry">Parry</button><button id="hop">Jump</button><button id="roll">Roll</button><button id="look">Turn</button><button id="tongue">Grab</button></div>
-<div id="panel" hidden><small id="record"></small><h2 id="label">Paused</h2><div id="pauseMix"></div><div class="row"><button id="pauseHome">Home</button><button id="practiceTools" title="Practice shortcuts (Shift H)">Gates</button><button id="reset">Restart</button><button id="resume">Resume</button></div></div>
+<div id="panel" hidden><small id="record"></small><h2 id="label">Paused</h2><div id="pauseMix"></div><div class="row"><button id="pauseHome">Home</button><button id="practiceTools" title="Practice shortcuts (Shift H)">Gates</button><button id="reset">Restart</button><button id="resume">Resume</button></div>
+ <button id="pauseScores" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cupIcon"/></svg>Top 10</button>
+</div>
 </div>
 <div id="defeatStamp" hidden aria-hidden="true"><span>DEFEAT</span></div>
 <section id="loss" hidden aria-labelledby="lossTitle" aria-live="polite">
 <h2 id="lossTitle">Run over</h2>
 <div id="result">
+ <div class="recap">
  <dl><div><dt id="distanceLabel">Distance</dt><dd><b id="finalDistance"></b><span> m</span></dd></div>
  <div><dt>Score</dt><dd id="finalScore"></dd></div></dl>
  <div id="finalClears"></div><div id="finalStyle" hidden></div>
  <div id="cashResult"><strong id="cashEarned"></strong><span id="cashBalance"></span></div>
  <dl class="details"><div><dt>Time</dt><dd id="finalTime"></dd></div>
  <div><dt id="perfectLabel">Perfects</dt><dd id="finalPerfects"></dd></div><div><dt id="deflectLabel">Deflects</dt><dd id="finalDeflects"></dd></div><div id="gooseStat"><dt>KOs</dt><dd id="finalGeese"></dd></div></dl>
- <button id="again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg><span id="againText">Play again</span></button><button id="lossHome">Home</button>
+ </div>
+ <form id="initialsEntry" hidden>
+  <label for="initials">Enter initials<span id="initialsHint">3 letters or digits</span></label>
+  <div class="letters">
+   <i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i>
+   <input id="initials" type="text" maxlength="3" minlength="3" required pattern="[A-Z0-9]{3}" aria-describedby="initialsHint" placeholder="___" autocomplete="off" autocapitalize="characters" spellcheck="false" autocorrect="off" enterkeyhint="done">
+  </div>
+  <button id="postScore" disabled>Save</button>
+  <button id="skipScore" type="button">Skip</button>
+ </form>
+ <div id="scoreNote" hidden role="status"></div>
+ <button id="again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg><span id="againText">Play again</span></button>
+ <div class="resultActions"><button id="lossHome">Home</button><button id="resultScores" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#cupIcon"/></svg>Top 10</button></div>
 </div>
 </section>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><symbol id="cupIcon" viewBox="0 0 24 24"><path d="M6 3h12v5a6 6 0 0 1-12 0zm0 2H2q0 7 5 7m11-7h4q0 7-5 7m-5 2v6m-4 1h8"/></symbol></svg>
+<dialog id="topScores" aria-labelledby="scoresTitle">
+ <div class="scoresHeader">
+  <div><small id="topScope">On this device</small><h2 id="scoresTitle">Top 10</h2></div>
+  <button id="closeScores" autofocus>Back</button>
+ </div>
+ <table aria-label="Highest scoring full runs">
+  <thead><tr><th>Rank</th><th>Tag</th><th>Distance</th><th>Score</th></tr></thead>
+  <tbody id="topRows"></tbody>
+ </table>
+ <p id="topEmpty">Finish a full run and save your initials to claim the first spot.</p>
+ <div id="topMine" hidden></div>
+</dialog>
 <div id="loader"><h1>RIGHT <span class="of">OF</span> <em>WAY</em><br><small>Loading…</small></h1></div>
 <script src="./right-of-way.js"></script>
 </body></html>
