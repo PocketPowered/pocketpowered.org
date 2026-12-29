@@ -1,0 +1,99 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import parry from "../../assets/right-of-way.jpg";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { data } = Astro.props.project;
+---
+
+<article id="rightofway" aria-labelledby="rightofway-title">
+  <div class="art">
+    <Image
+      src={parry}
+      widths={[480, 800, 1200, 1600]}
+      sizes="(max-width: 900px) 100vw, (max-width: 1200px) 54vw, 620px"
+      width={1200}
+      format="webp"
+      alt="A green frog knocks a yellow car into the air."
+    />
+  </div>
+  <div class="copy">
+    <p class="kicker">Endless arcade</p>
+    <h3 id="rightofway-title">{data.name}</h3>
+    <p class="description">{data.summary}</p>
+    <div class="actions">
+      {data.liveUrl && <a class="button roblox" href={data.liveUrl}>Play on Roblox <span aria-hidden="true">↗</span></a>}
+      <a class="button web" href={data.href}>Play in browser <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</article>
+
+<style>
+  article {
+    --lime: #d4ff48;
+    display: grid;
+    grid-template-columns: 53fr 47fr;
+    overflow: hidden;
+    scroll-margin-top: 24px;
+    border: var(--line);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    background: #171d35;
+    color: var(--paper);
+  }
+  .art {
+    position: relative;
+    min-height: 360px;
+    background: var(--lime);
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
+  }
+  .art img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: polygon(0 0, calc(100% - 7px) 0, calc(92% - 7px) 100%, 0 100%);
+  }
+  .copy {
+    align-self: center;
+    padding-block: clamp(32px, 4vw, 56px);
+    padding-inline: min(2vw, 24px) min(3vw, 36px);
+  }
+  .kicker { display: flex; align-items: center; gap: 12px; color: var(--lime); }
+  .kicker::before {
+    content: "";
+    width: 26px;
+    height: 13px;
+    transform: skew(-24deg);
+    background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px);
+  }
+  h3 {
+    margin: 16px 0;
+    font: 1000 clamp(2.8rem, 5.2vw, 4rem)/1 "Arial Black", Arial, sans-serif;
+    letter-spacing: -0.065em;
+    text-transform: uppercase;
+    transform: skew(-10deg);
+    text-shadow: 0 4px #414b71;
+  }
+  .description { max-width: 30rem; margin: 0; color: #e4e8f8; font-size: 1.125rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .button { border-width: 2px; padding-inline: 16px; }
+  .button:hover { box-shadow: 4px 4px 0 #505b85; }
+  .roblox { background: var(--lime); color: #171d35; border-color: var(--lime); }
+  .web { background: transparent; color: inherit; border-color: #989fbd; }
+  @media (min-width: 901px) and (max-width: 990px) {
+    .button { padding-inline: 12px; font-size: 0.95rem; }
+  }
+  @media (max-width: 900px) {
+    article { grid-template-columns: 1fr; }
+    .art { min-height: 0; aspect-ratio: 16 / 9; clip-path: none; }
+    .art img { clip-path: none; border-bottom: 5px solid var(--lime); }
+    .copy { padding: clamp(22px, 5vw, 36px); }
+    h3 { font-size: clamp(1.9rem, 9.4vw, 4rem); }
+    .description { font-size: 1.05rem; }
+  }
+</style>
