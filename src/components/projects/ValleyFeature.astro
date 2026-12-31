@@ -1,0 +1,107 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import town from "../../assets/newpeak.jpg";
+import Crest from "../../assets/valley-crest.svg";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { data } = Astro.props.project;
+// A separate Worker serves the shared world and council sign-up.
+const world = data.liveUrl ?? data.href;
+---
+
+<article id="the-valley" aria-labelledby="valley-title">
+  <Image
+    src={town}
+    widths={[480, 800, 1200, 1600]}
+    sizes="(max-width: 760px) 100vw, (max-width: 1200px) 64vw, 740px"
+    width={1200}
+    format="webp"
+    alt="Villagers and traders gather around Newpeak’s blue-roofed council hall."
+  />
+  <div class="copy">
+    <p class="kicker"><Crest width="34" height="34" aria-hidden="true" />{data.statusLabel}</p>
+    <h3 id="valley-title">{data.name}</h3>
+    <p class="description">{data.summary}</p>
+    <div class="actions">
+      <a class="button" href={world}>Explore the world <span aria-hidden="true">→</span></a>
+      <a class="join" href={world + "?play=1"}>Join a council</a>
+    </div>
+  </div>
+</article>
+
+<style>
+  article {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    scroll-margin-top: 24px;
+    border: var(--line);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    background: #0c312b;
+    color: var(--paper);
+  }
+
+  img {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 auto;
+    width: 64%;
+    height: 100%;
+    object-fit: cover;
+    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 18%) 18%, black 39%);
+  }
+
+  .copy {
+    width: 48%;
+    padding: clamp(28px, 4.4vw, 56px);
+    padding-right: 0;
+  }
+
+  .kicker { display: flex; align-items: center; gap: 10px; color: #ffda8e; }
+  h3 {
+    margin: 12px 0 16px;
+    font: bold clamp(3.5rem, 6.7vw, 5.25rem)/1 Georgia, serif;
+    letter-spacing: -0.055em;
+  }
+  .description {
+    max-width: 26rem;
+    margin: 0;
+    font-size: 1.125rem;
+    color: #e0eee3;
+    text-wrap: pretty;
+  }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 26px; }
+  .button { background: #ffda8e; border: 0; }
+  .button:hover { background: #ffe6b5; box-shadow: 4px 4px 0 #467165; }
+  .join { padding-block: 10px; font-weight: 700; text-underline-offset: 5px; }
+  .join:hover { color: #ffda8e; }
+
+  @media (min-width: 761px) and (max-width: 860px) {
+    .actions { gap: 16px; font-size: 0.95rem; }
+    .button { padding-inline: 14px; }
+  }
+
+  @media (max-width: 760px) {
+    img {
+      position: static;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      mask-image: linear-gradient(to top, transparent, black 24%);
+    }
+    .copy { width: 100%; padding: 0 clamp(22px, 5vw, 36px) 28px; }
+    h3 { font-size: clamp(2.85rem, 12vw, 4.5rem); }
+    .description { max-width: 32rem; font-size: 1.05rem; }
+    .actions { margin-top: 20px; }
+  }
+
+  @media (max-width: 440px) {
+    .actions { justify-content: center; gap: 6px; }
+  }
+</style>

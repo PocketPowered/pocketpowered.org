@@ -6,6 +6,7 @@ import HexiconFeature from "../components/projects/HexiconFeature.astro";
 import MusicFeature from "../components/projects/MusicFeature.astro";
 import RightOfWayFeature from "../components/projects/RightOfWayFeature.astro";
 import SidequestsFeature from "../components/projects/SidequestsFeature.astro";
+import ValleyFeature from "../components/projects/ValleyFeature.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -16,6 +17,7 @@ const projects = (await getCollection("projects"))
 const hexicon = projects.find((project) => project.id === "hexicon");
 const music = projects.find((project) => project.id === "music");
 const rightOfWay = projects.find((project) => project.id === "rightofway");
+const valley = projects.find((project) => project.id === "the-valley");
 const sidequests = projects.find((project) => project.id === "sidequests");
 const avalonNarrator = projects.find((project) => project.id === "avalon-narrator");
 const aramDraft = projects.find((project) => project.id === "aramdraft");
@@ -46,6 +48,7 @@ const aramDraft = projects.find((project) => project.id === "aramdraft");
       </div>
 
       <div class="portfolio-projects">
+        {valley && <ValleyFeature project={valley} />}
         {rightOfWay && <RightOfWayFeature project={rightOfWay} />}
         {music && <MusicFeature project={music} />}
         {hexicon && <HexiconFeature project={hexicon} />}
